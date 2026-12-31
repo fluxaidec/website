@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff6c2">
+  <meta name="description" content="Бодро! Кофейня на Петроградке. Выбери напиток, молоко и время самовывоза. Демонстрационное меню без оплаты и отправки заказа.">
+  <title>Бодро! — Кофейня на Петроградке</title>
+  <link rel="stylesheet" href="../assets/onest.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+<meta name="robots" content="noindex"><link rel="icon" href="../assets/mark.svg"><link rel="stylesheet" href="../assets/demo.css"><script defer src="../assets/compat.js"></script></head>
+<body>
+<div id="demo-nav" role="navigation" aria-label="Демонстрационный сайт"><a href="../index.html#work-coffee"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M18 10H2m7-7-7 7 7 7"/></svg>К примерам</a><span>Демо<b> · заявки не отправляются</b></span><a href="https://t.me/m0rsec?text=%D0%9D%D0%B8%D0%BA%D0%B8%D1%82%D0%B0%2C%20%D0%B7%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%9F%D0%BE%D0%BD%D1%80%D0%B0%D0%B2%D0%B8%D0%BB%D1%81%D1%8F%20%D0%BF%D1%80%D0%B8%D0%BC%D0%B5%D1%80%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0%20%D0%B4%D0%BB%D1%8F%20%D0%BA%D0%BE%D1%84%D0%B5%D0%B9%D0%BD%D0%B8.%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D1%81%D0%B2%D0%BE%D0%B9%20%D1%81%D0%B0%D0%B9%D1%82." rel="noopener noreferrer" target="_blank">Хочу такой сайт <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 16 16 4M4 4h12v12"/></svg></a></div>
+<div class="brew" id="start">
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="bag" viewBox="0 0 24 24">
+      <path d="M4.6 7.5h14.8l1.2 12a2 2 0 0 1-2 2H5.4a2 2 0 0 1-2-2zM8.5 10V6a3.5 3.5 0 1 1 7 0v4" stroke-linecap="round" fill="none" stroke="currentColor" stroke-width="1.8"/>
+    </symbol>
+    <symbol id="arrow" viewBox="0 0 24 24">
+      <path d="M2 12H21M13 4l8 8-8 8" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke="currentColor" stroke-width="2.4"/>
+    </symbol>
+    <symbol id="sun" viewBox="0 0 72 72">
+      <path d="M36 9V2m0 68v-7M9 36H2m68 0h-7M17 17l-5-5m48 48-5-5M17 55l-5 5m48-48-5 5M25 11l-2-6m26 62-2-6M11 47l-6 2m62-26-6 2M47 11l2-6M23 67l2-6M11 25l-6-2m62 26-6-2" stroke="currentColor" stroke-linecap="round" stroke-width="4"/>
+      <circle cx="36" cy="36" r="22.5" stroke="currentColor" stroke-width="3.5" fill="none"/>
+      <g transform="rotate(-12 36 36)" fill="currentColor">
+        <ellipse cx="30" cy="31" rx="2.6" ry="5.6"/><ellipse cx="42" cy="31" rx="2.6" ry="5.6"/>
+        <path d="M24 39Q36 58 48 39M22 40l4-2m20 0 4 2" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round"/>
+      </g>
+    </symbol>
+  </svg>
+  <header class="mast frame">
+    <a class="brand" href="#start" aria-label="Бодро! В начало"><svg aria-hidden="true"><use href="#sun"/></svg><span>бодро!</span></a>
+    <nav class="links" aria-label="Кофейня">
+      <a href="#menu">Меню</a>
+      <a href="#place">Где мы</a>
+    </nav>
+    <button class="basket" data-basket aria-label="Мой заказ">
+      <svg aria-hidden="true"><use href="#bag"/></svg>
+      <span>Мой заказ</span>
+      <b data-count>0</b>
+    </button>
+  </header>
+  <main>
+    <section class="intro frame" aria-labelledby="headline">
+      <div class="message">
+        <h1 id="headline">Начнём<br><span>бодро!<svg aria-hidden="true" viewBox="0 0 455 36" preserveAspectRatio="none">
+          <path d="M4 23Q190-4 449 10Q240 11 67 31" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg></span></h1>
+        <p>Кофейня на Петроградке. Заходи с&nbsp;друзьями или забирай кофе по&nbsp;пути.</p>
+        <div class="actions">
+          <a class="primary" href="#menu">Выбрать кофе <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <img class="swirl" src="bean.svg" alt="" width="160" height="110">
+        </div>
+      </div>
+      <div class="snapshot">
+        <picture>
+          <source media="(max-width: 860px)" srcset="hero-sm.webp">
+          <img class="shot" src="hero.webp" alt="Три чашки кофе в руках друзей" fetchpriority="high">
+        </picture>
+        <img class="buddy" src="buddy.svg" alt="" width="274" height="264">
+        <div class="burst"><span>каждый день</span><strong>8–21</strong></div>
+      </div>
+    </section>
+    <div class="ribbon">
+      <div class="frame">
+        <span>В свою кружку −10%</span>
+        <i></i><span>Можно с собакой</span>
+        <i></i><span>Кофе с собой</span>
+      </div>
+    </div>
+    <section class="catalog frame" id="menu" aria-labelledby="drinks">
+      <div class="title-row">
+        <h2 id="drinks">Что пьём?</h2>
+        <button class="basket" data-basket>
+          <svg aria-hidden="true"><use href="#bag"/></svg>
+          <span data-total>Мой заказ</span><b data-count>0</b>
+        </button>
+      </div>
+      <div class="choices">
+        <button class="drink" data-item="capp" data-size="250" data-price="220" data-milk>
+          <img src="capp.webp" loading="lazy" alt="">
+          <strong>Капучино</strong>
+          <span>от 220 ₽</span>
+          <i aria-hidden="true"></i>
+        </button>
+        <button class="drink" data-item="latte" data-size="300" data-price="250" data-milk>
+          <img src="latte.webp" loading="lazy" alt="">
+          <strong>Латте</strong>
+          <span>от 250 ₽</span>
+          <i aria-hidden="true"></i>
+        </button>
+        <button class="drink" data-item="black" data-size="200" data-price="180">
+          <img src="black.webp" loading="lazy" alt="">
+          <strong>Американо</strong>
+          <span>от 180 ₽</span>
+          <i aria-hidden="true"></i>
+        </button>
+        <button class="drink" data-item="ice" data-size="300" data-price="270" data-milk>
+          <img src="ice.webp" loading="lazy" alt="">
+          <strong>Айс-латте</strong>
+          <span>от 270 ₽</span>
+          <i aria-hidden="true"></i>
+        </button>
+      </div>
+    </section>
+    <section class="visit" id="place" aria-labelledby="visit-title">
+      <div class="frame">
+        <div class="cafe">
+          <img loading="lazy" src="place.webp" alt="Зал с большими окнами и столиками у барной стойки">
+          <svg aria-hidden="true" viewBox="0 0 112 102">
+            <path d="M54 97C46 87-9 47 7 18Q28-12 55 26C72-4 103 1 107 29C111 59 65 93 54 97Z" fill="#ffb5ce" stroke="#1b38c5" stroke-width="5" stroke-linejoin="round"/>
+            <path d="M41 39V48M66 39V48M35 55Q54 79 72 55" stroke="#1b38c5" stroke-width="5" fill="none" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="where">
+          <h2 id="visit-title">Заглядывай!</h2>
+          <address>Санкт-Петербург, Каменноостровский проспект,&nbsp;40</address>
+          <p>м. Петроградская · Вход со двора</p>
+          <p>Каждый день с 08:00 до 21:00</p>
+          <a class="primary" href="#menu">К меню <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="base frame">
+    <a class="brand" href="#start" aria-label="Бодро! В начало"><svg aria-hidden="true"><use href="#sun"/></svg><span>бодро!</span></a>
+    <small>Демо кофейни. Адрес условный, заказы не отправляются.</small>
+  </footer>
+  <dialog class="sheet" aria-labelledby="sheet-title">
+    <button class="close" aria-label="Закрыть" data-close>×</button>
+    <h2 id="sheet-title"></h2>
+    <div id="contents"></div>
+  </dialog>
+</div>
+</body>
+</html>

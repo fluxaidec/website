@@ -1,0 +1,219 @@
+:root {
+  --bg: #0e1013;
+  --lime: #cbff2e;
+  --muted: #b6bbc3;
+  --line: #ffffff30;
+  --space: clamp(64px, 6vw, 104px);
+  --unit: min(1vw, 18px);
+}
+body {margin: 0; background: var(--bg)}
+.symbols {position:absolute; width:0; height:0; overflow:hidden}
+.apex, .apex * {box-sizing:border-box}
+.apex {font:400 16px/1.5 Onest, Arial, sans-serif; color:#f9fafb; -webkit-font-smoothing:antialiased}
+.apex :is(h1,h2,h3,p,ol,dl,dd) {margin:0}
+.apex :is(button,input) {font:inherit; color:inherit; cursor:pointer}
+.apex button {border:0; padding:0; background:none}
+.apex a {color:inherit; text-decoration:none}
+.apex :focus-visible {outline:3px solid #6ecbff; outline-offset:4px}
+.apex .sr {width:1px; height:1px; position:absolute; clip-path:inset(100%); overflow:hidden; white-space:nowrap}
+.wrap {width:min(88%,1584px); margin-inline:auto}
+.apex .icon {width:22px; height:22px; flex:none}
+.diagonal {transform:rotate(-45deg)}
+.reverse {transform:rotate(180deg)}
+.apex :is(.cta,.outline,.more,.check) {display:inline-flex; align-items:center; justify-content:center; gap:18px; font-size:15px; font-weight:550}
+.apex :is(.cta,.outline) {border-radius:8px; padding:0 20px; min-height:46px; transition:background .16s, color .16s, border-color .16s}
+.apex .outline {border:1px solid #ffffff78}
+.apex .cta {background:var(--lime); font-size:17px; color:#111509; min-height:60px; padding:0 26px; gap:40px; font-weight:650}
+.cta .icon {width:25px; height:25px}
+.apex .eyebrow {color:var(--lime); font-size:13px; font-weight:600; text-transform:uppercase; letter-spacing:.1em; display:flex; align-items:center; gap:8px}
+.apex h1,.apex h2 {text-transform:uppercase; font:600 clamp(40px,4.35vw,76px)/1.07 Oswald,'Arial Narrow',sans-serif; letter-spacing:-.03em}
+.apex h3 {font-size:clamp(23px,2.1vw,36px); letter-spacing:-.045em; font-weight:600; line-height:1.15}
+/* Первый экран */
+.hero {position:relative; isolation:isolate; overflow:hidden; background:linear-gradient(100deg,#0e1013 15%,#212934)}
+.mast {position:relative; display:flex; align-items:center; justify-content:space-between; height:clamp(84px,6.65vw,115px); border-bottom:1px solid var(--line); z-index:3}
+.brand {display:inline-flex; align-items:center; height:44px}
+.brand svg {width:clamp(144px,11vw,195px); height:auto; aspect-ratio:183 / 32}
+.nav {display:flex; gap:clamp(22px,3vw,54px); align-items:center; font-size:15px; font-weight:500}
+.nav a {padding-block:12px}
+.apex .menu-toggle {display:none}
+.intro {position:relative; display:flex; flex-direction:column; padding:clamp(55px,5vw,92px) 0 clamp(63px,6vw,104px)}
+.lead, .action {position:relative; z-index:1; align-self:flex-start; pointer-events:none}
+.action > * {pointer-events:auto}
+.lead .location {color:#ebedf1}
+.location .icon {color:var(--lime); width:18px; height:18px}
+.lead h1 {font-size:calc(8.15 * var(--unit)); font-weight:600; line-height:1.07; letter-spacing:-.038em; margin:.13em 0 .23em 0; transform:skewX(-8deg)}
+.lead em {color:var(--lime); font-style:normal}
+.action p {font-size:clamp(17px,1.35vw,23px); color:#e4e6ea; max-width:min(23em,35vw); letter-spacing:-.015em; margin-bottom:clamp(28px,2.45vw,45px); text-wrap:pretty}
+.inspection {width:calc(82 * var(--unit)); aspect-ratio:1.5; position:absolute; right:calc(-14 * var(--unit)); top:calc(48% - 27.3 * var(--unit))}
+.inspection picture, .inspection picture::after, .inspection img {position:absolute; inset:0; display:block; height:100%; width:100%}
+.inspection img {object-fit:cover}
+.inspection picture {mask-image:linear-gradient(transparent,#000 15% 85%,transparent)}
+.inspection picture::after {content:""; background:linear-gradient(to right, #0e1013 0%, #0e1013ed 10%, #0e1013a8 21%, transparent 46%), linear-gradient(to bottom, #0e1013ef, #101217af 14%, #11161e26 32%, transparent 47%, #0e101306 65%, #0e101390 82%, #0e1013 99%)}
+.apex .spot {position:absolute; width:44px; height:44px; border-radius:50%; display:grid; place-items:center; transform:translate(-50%, -50%); isolation:isolate; color:var(--lime)}
+.spot::before {position:absolute; inset:4px; background:#0b0d13c9; border:1.5px solid var(--lime); box-shadow:0 0 0 6px #cbff2e29; border-radius:50%; content:""; z-index:-1; transition:background .16s}
+.glass {left:52%; top:34%}
+.wheel {left:62.5%; top:64%}
+.hood {left:79%; top:44%}
+.apex .check {position:absolute; bottom:calc(clamp(63px,6vw,104px) + 6px); right:0; min-height:48px; gap:11px; color:#fff}
+.check .icon {color:var(--lime)}
+.hero::after {position:absolute; inset:0; background:linear-gradient(transparent 83%, var(--bg)),linear-gradient(90deg, var(--bg) 26%, transparent 42%); content:""; pointer-events:none}
+.apex .check,.apex .spot {z-index:1}
+@media(min-width:1800px){
+  .inspection picture {mask-image:linear-gradient(90deg,transparent 0,#000 15% 85%,transparent)}
+}
+/* Услуги, этапы, вопросы */
+.block {padding-block:var(--space)}
+#services {padding-top:calc(.7 * var(--space))}
+.block h2 {display:flex; gap:.3em; align-items:center; margin-bottom:clamp(32px,3vw,60px)}
+.block h2::before {content:""; margin-top:.13em; width:.12em; height:.86em; transform:skewX(-12deg); background:var(--lime); box-shadow:.18em 0 var(--lime); margin-right:.15em}
+.rates,.steps {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(16px,1.6vw,35px)}
+.rate {overflow:hidden; display:flex; flex-direction:column; background:#1b1e23; border-radius:14px}
+.rate img {display:block; width:100%; height:auto; aspect-ratio:1.72; object-fit:cover}
+.rate:last-child img {object-position:50% 80%}
+.rate-body {display:flex; flex-direction:column; flex-grow:1; padding:clamp(22px,2vw,40px)}
+.rate-body p,.steps p,.faq p,.popup #description {color:var(--muted); font-size:clamp(16px,1.14vw,20px); margin:14px 0 26px; text-wrap:pretty}
+.rate-body button {display:flex; justify-content:space-between; align-items:center; text-align:left; font-size:clamp(21px,1.65vw,30px); letter-spacing:-.03em; font-weight:600; margin-top:auto; padding-top:20px; border-top:1px solid var(--line)}
+.rate-body .icon,.up,.popup .close {display:grid; place-items:center; width:44px; height:44px; border:1px solid #ffffff70; border-radius:50%; padding:9px}
+.featured {background:var(--lime); color:#101306}
+.featured p {color:#343c19}
+.featured button {border-color:#10130644}
+.featured .icon {color:white; background:#101306; border-color:#101306}
+.process {background:#191c20}
+.steps {list-style:none; padding:0; gap:0; grid-template-columns: repeat(4,minmax(0,1fr)); counter-reset:stage}
+.steps li {position:relative; padding-right:clamp(18px,2.5vw,60px); counter-increment:stage}
+.steps li::before {content:counter(stage,decimal-leading-zero); font:500 clamp(32px,2.8vw,48px)/1 Oswald,sans-serif; color:var(--lime); display:block; margin-bottom:28px}
+.steps li:not(:last-child)::after {content:""; position:absolute; top:clamp(17px,1.55vw,27px); left:clamp(50px,5vw,76px); right:22px; height:1px; background:var(--line)}
+.steps p {margin-bottom:0}
+.apex .more {color:var(--lime); margin-top:10px; min-height:44px; gap:8px}
+.faq {display:grid; grid-template-columns:36% auto; align-items:start}
+.faq details {border-top:1px solid var(--line)}
+.faq details:last-child {border-bottom:1px solid var(--line)}
+.faq summary {position:relative; cursor:pointer; padding:25px 48px 25px 0; list-style:none; font-size:clamp(19px,1.55vw,27px); font-weight:500; line-height:1.3; letter-spacing:-.03em}
+.faq summary::-webkit-details-marker {display:none}
+.faq summary::after,.faq summary::before {position:absolute; content:""; right:5px; top:50%; width:20px; height:2px; background:var(--lime)}
+.faq details:not([open]) summary::after {transform:rotate(90deg)}
+.faq p {margin:-6px 40px 26px 0; max-width:42em}
+.contact {background:var(--lime); color:#101306}
+.contact .wrap,.foot {display:flex; justify-content:space-between; align-items:center; gap:26px; padding-block:clamp(42px,4vw,82px)}
+.contact h2 {transform:skewX(-8deg); font-size:clamp(46px,6vw,104px)}
+.contact .cta {background:#101306; color:white}
+.foot p {font-size:14px; color:var(--muted)}
+.up .icon {transform:rotate(-90deg)}
+/* Окна осмотра и заявки */
+body:has(.popup[open]) {overflow:hidden}
+.popup {background:#1b1e23; border:1px solid var(--line); padding:36px; border-radius:18px; width:min(520px,94%); max-height:90vh; max-height:90dvh; overscroll-behavior:contain}
+.popup::backdrop {background:#000a}
+.popup .close {position:absolute; right:14px; top:14px; border:0}
+.close .icon {transform:rotate(45deg); width:27px; height:27px}
+.popup .eyebrow {margin:0 36px 20px 0; font-size:12px}
+.popup h2 {font-size:38px; margin-bottom:24px; outline:0}
+.popup #description {min-height:8em; margin:0}
+.pager {display:flex; gap:10px; margin-top:24px; justify-content:space-between}
+.pager .cta,.pager .outline {min-height:50px; font-size:16px; padding-inline:18px; gap:8px}
+.pager .cta {flex:1}
+.apex [hidden] {display:none}
+.stage fieldset {border:0; padding:0; margin:0; display:flex; flex-wrap:wrap; gap:8px; min-inline-size:0}
+.stage fieldset + fieldset {margin-top:22px}
+.stage legend {padding:0; font-weight:600; margin-bottom:10px}
+.stage label {font-size:15px; line-height:1.25; display:flex; align-items:center; border-radius:8px; padding:10px 12px; min-height:44px; cursor:pointer; border:1px solid #ffffff52; position:relative}
+.stage input {position:absolute; opacity:0; inset:0; width:100%; height:100%; margin:0}
+.stage label:has(:checked) {background:#cbff2e19; color:var(--lime); border-color:currentColor}
+.stage label:has(:focus-visible) {outline:3px solid #6ecbff; outline-offset:2px}
+#service-list label {width:100%; justify-content:space-between; gap:12px; padding-block:18px}
+#service-list span {white-space:nowrap}
+.popup .notice {font-size:14px; margin-top:24px; color:var(--muted)}
+.summary div {display:flex; gap:10px; justify-content:space-between; border-bottom:1px solid var(--line); padding-block:12px}
+.summary dt {color:var(--muted)}
+.summary dd {text-align:right}
+.summary div:last-child dd {color:var(--lime); font-weight:650}
+@media (hover:hover) {
+  .nav a:hover,.check:hover,.faq summary:hover,.popup .close:hover {color:var(--lime)}
+  .apex .outline:hover,.up:hover,.rate-body button:hover .icon {background:var(--lime); border-color:var(--lime); color:#101306}
+  .apex .cta:hover,.featured button:hover .icon {background:#fff; color:#101306}
+  .apex .more:hover {color:white}
+  .apex .spot:hover {color:#101306}
+  .spot:hover::before {background:var(--lime)}
+}
+@media(max-width:1020px) {
+  .wrap {width:91%}
+  .mast .outline {font-size:14px; padding-inline:14px; gap:8px}
+  .intro {padding-block:52px 60px}
+  .inspection {right:-14vw; top:calc(46% - 27.3vw)}
+  .inspection picture {mask-image:linear-gradient(transparent,#000 18% 80%,transparent)}
+  .action p {max-width:39vw}
+  .rates {gap:12px}
+  .rate-body {padding:18px}
+  .rate-body p,.steps p {font-size:15px}
+  .rate-body h3 {font-size:clamp(18px,2.3vw,23px)}
+  .rate-body button {font-size:19px}
+  .steps {grid-template-columns:repeat(2,minmax(0,1fr)); row-gap:30px}
+  .steps li:nth-child(2)::after {display:none}
+  .steps li::before {margin-bottom:18px}
+  .faq {grid-template-columns:32% auto}
+}
+@media(max-width:850px) {
+  .apex .menu-toggle {display:flex; flex-direction:column; justify-content:center; align-items:center; gap:6px; width:44px; height:44px; margin-right:-8px; order:3}
+  .menu-toggle span {width:26px; height:2px; background:currentColor}
+  .menu-toggle[aria-expanded=true] span:first-child {transform:translateY(4px) rotate(45deg)}
+  .menu-toggle[aria-expanded=true] span:last-child {transform:translateY(-4px) rotate(-45deg)}
+  .mast .outline {margin-left:auto; margin-right:20px}
+  .nav {display:none; position:absolute; top:100%; inset-inline:0; padding:8px 18px; background:#1b1e23; border:1px solid var(--line); border-radius:12px; box-shadow:0 14px 32px #0006}
+  .menu-toggle[aria-expanded=true]+.nav {display:block}
+  .nav a {display:block}
+  .nav a+a {border-top:1px solid var(--line)}
+}
+@media(max-width:700px) {
+  :root {--space:50px}
+  .wrap {width:89%}
+  .mast {height:69px}
+  .mast .outline {display:none}
+  .brand svg {width:132px}
+  .hero {background:var(--bg)}
+  .hero::after {display:none}
+  .intro {padding:32px 0 22px}
+  .lead .eyebrow {font-size:11px; gap:6px}
+  .lead h1 {font-size:15.5vw; margin:.25em 0 0 .045em}
+  .inspection {position:relative; width:117vw; right:auto; top:auto; margin:-11vw 0 -12vw -14vw}
+  .inspection picture {mask-image:none}
+  .inspection picture::after {background:linear-gradient(var(--bg) 2%, #0e1013db 14%, #0e101330 36%, transparent 62%, var(--bg) 94%)}
+  .spot::before {inset:7px; box-shadow:0 0 0 4px #cbff2e29}
+  .spot .icon {width:18px; height:18px}
+  .action {width:100%}
+  .action p {font-size:16px; line-height:1.45; margin:0 0 21px; max-width:30em}
+  .apex .cta {font-size:16px; min-height:54px}
+  .action .cta,.contact .cta {justify-content:space-between; width:100%; padding-inline:20px}
+  .apex .check {position:relative; bottom:auto; margin-top:8px; font-size:14px; align-self:center}
+  .rates,.steps,.faq {grid-template-columns:1fr}
+  .rate-body {padding:22px}
+  .rate-body h3 {font-size:25px}
+  .rate-body p,.steps p {font-size:16px}
+  .rate-body button {font-size:22px; padding-top:16px}
+  .steps li {padding:0 0 0 54px}
+  .steps li::before {position:absolute; left:0; top:-2px; font-size:27px}
+  .steps li:not(:last-child)::after {display:block; height:auto; width:1px; top:41px; bottom:-16px; left:13px}
+  .steps p {margin-top:8px}
+  .faq summary {font-size:18px; padding-block:21px}
+  .faq p {margin-right:0}
+  .contact .wrap {flex-direction:column; align-items:start}
+  .contact h2 {font-size:10.4vw}
+  .foot {display:grid; gap:16px; grid-template-columns:auto 44px}
+  .foot p {grid-area:2/1/3/3; font-size:13px}
+}
+@media(max-width:490px) {
+  .popup {padding:24px 18px}
+  .popup .close {right:5px; top:9px}
+  .popup .eyebrow {font-size:10px; margin-bottom:16px}
+  .popup h2 {font-size:30px}
+  .stage label,.pager .cta,.pager .outline {font-size:14px; padding-inline:10px}
+  .summary div {font-size:14px}
+  .popup .notice {margin-top:16px; font-size:13px}
+  .popup .pager {margin-top:16px}
+  .stage fieldset + fieldset {margin-top:14px}
+  .stage fieldset {gap:6px}
+}
+@media(max-width:360px) {
+  .popup h2 {font-size:25px; margin-bottom:16px}
+  .stage label {padding-inline:8px}
+  .block h2 {font-size:11.5vw}
+}
+

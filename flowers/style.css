@@ -1,0 +1,217 @@
+body {
+  --paper: #fffcf4;
+  --rose: #ffd5dc;
+  --leaf: #203f2d;
+  --line: #203f2d40;
+  --edge: max(5.5vw, (100vw - 1500px)/2);
+  margin: 0;
+  color: var(--leaf);
+  background: var(--paper);
+  font: 400 16px/1.45 Onest, sans-serif;
+}
+.let-main *, .let-head *, .let-foot *, .let-modal, .let-modal * { box-sizing: border-box }
+.let-wrap { margin-inline: var(--edge) }
+.let-icons { position: absolute; width: 0; height: 0 }
+:is(.let-head,.let-main,.let-foot,.let-modal) :is(a,button,summary) {
+  font: inherit; color: inherit; text-decoration: none; cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+:is(.let-head,.let-main,.let-modal) button { border: 0; background: none; padding: 0 }
+:is(.let-head,.let-main,.let-foot,.let-modal) :focus-visible { outline: 3px solid #964021; outline-offset: 3px }
+.let-head, .let-foot .let-wrap { display: flex; align-items: center; gap: 2.8vw; min-height: clamp(80px,6.4vw,108px) }
+.let-head .let-logo, .let-foot .let-logo {
+  display: inline-flex; gap: .12em; align-items: center;
+  font: italic 800 clamp(44px,3.8vw,60px)/1 Playfair, Georgia, serif; letter-spacing: -.075em;
+}
+.let-logo span { transform: translateY(-.115em) }
+.let-logo svg { width: .89em; height: .89em }
+.let-nav, .let-place, .let-head .let-basket { display: flex; align-items: center; font-weight: 500 }
+.let-nav { margin-inline: auto; gap: 3.2vw }
+.let-nav a { padding-block: 12px }
+.let-place { gap: 6px }
+.let-place svg { width: 20px; height: 20px }
+.let-head .let-basket { gap: 9px; border: 1px solid; border-radius: 30px; padding: 10px 15px 10px 19px }
+.let-basket svg { width: 21px; height: 21px }
+.let-number { background: var(--rose); border-radius: 30px; min-width: 24px; padding: 0 5px; font-size: 13px; line-height: 24px }
+.let-toggle { display: none }
+.let-hero { display: grid; grid-template-columns: 50% 50%; background: var(--rose) }
+.let-intro {
+  display: flex; flex-direction: column; align-items: flex-start; justify-content: center;
+  padding: clamp(50px,5.3vw,96px) 0 clamp(56px,5.9vw,108px) var(--edge);
+}
+.let-main h1, .let-main h2, .let-modal h2 {
+  margin: 0; font: 450 min(8.35vw,144px)/1 Playfair, Georgia, serif; letter-spacing: -.055em;
+}
+.let-main h1 { margin-left: -.04em }
+.let-main em { font-weight: 440; letter-spacing: -.06em }
+.let-heart { height: .7em; margin-left: .18em; transform: rotate(4deg) }
+.let-intro p { margin: clamp(22px,2.4vw,42px) 0; font-size: clamp(16px,1.42vw,24px); letter-spacing: -.025em }
+.let-main .let-primary, .let-modal .let-primary {
+  display: inline-flex; align-items: center; justify-content: center; gap: 25px; padding: 17px 30px;
+  border-radius: 50px; background: var(--leaf); color: var(--paper);
+  font-size: clamp(16px,1.24vw,22px); font-weight: 500;
+}
+.let-primary svg { width: 1.37em; height: 1.37em; transform: rotate(45deg) }
+.let-cover { position: relative; isolation: isolate }
+.let-cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40% }
+.let-cover::after {
+  content: ""; position: absolute; inset: 0 auto 0 -1px; width: min(3vw,50px);
+  background: radial-gradient(ellipse 96% 50% at 0% 50%, var(--rose) 98%, transparent 100%) 0 0/100% 12.5%;
+}
+.let-stamp {
+  width: clamp(115px,11.4vw,205px); position: absolute; z-index: 1; bottom: 8%; left: 0;
+  transform: translateX(-36%) rotate(-12deg);
+}
+.let-section { padding-top: clamp(56px,5.7vw,100px) }
+.let-main h2 { font-size: clamp(40px,4.7vw,80px); line-height: 1.18 }
+.let-heading { display: flex; align-items: center; justify-content: space-between; gap: 26px; flex-wrap: wrap; margin-bottom: clamp(26px,2.8vw,52px) }
+.let-filters { display: flex; gap: 8px }
+.let-filters button { border: 1px solid var(--line); padding: 11px 22px; border-radius: 28px }
+.let-filters button[aria-pressed=true] { border-color: var(--rose); background: var(--rose) }
+.let-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 2vw }
+.let-grid .let-card { position: relative; text-align: left; min-width: 0 }
+.let-card img { display: block; width: 100%; aspect-ratio: 4/5; object-fit: cover; border-radius: 3px; margin-bottom: 15px; background: #f7f0e2 }
+.let-card img[src="tulip.webp"] { object-position: 50% 80% }
+.let-card::after, .let-close::after {
+  content: ""; position: absolute; right: 0; bottom: 4px; width: 44px; height: 44px; border-radius: 50%;
+  background: linear-gradient(currentColor 0 0) center/18px 1.5px no-repeat, linear-gradient(currentColor 0 0) center/1.5px 18px no-repeat;
+  background-color: var(--rose);
+}
+.let-name { display: block; font-size: clamp(22px,1.8vw,34px); font-weight: 510; letter-spacing: -.04em }
+.let-price { display: block; font-size: clamp(15px,1.15vw,19px) }
+.let-story { display: grid; grid-template-columns: 1fr 1.04fr; align-items: center; gap: 6vw; padding-block: clamp(72px,8.5vw,140px) }
+.let-story > img { width: 100%; aspect-ratio: 1.08; object-fit: cover; border-radius: 50% 50% 3px 3px }
+.let-story p { margin: 24px 0 35px; max-width: 60ch; font-size: clamp(16px,1.2vw,20px); line-height: 1.6 }
+.let-faq { border-top: 1px solid var(--line); scroll-margin-top: 30px }
+.let-faq details { border-bottom: 1px solid var(--line) }
+.let-faq summary { list-style: none; padding: 18px 28px 18px 0; font-size: clamp(18px,1.4vw,24px); font-weight: 500; position: relative }
+.let-faq summary::-webkit-details-marker { display:none }
+.let-faq summary::after { content: "+"; position: absolute; right: 4px; top: 50%; transform: translateY(-50%); font-size: 1.3em }
+.let-faq details[open] summary::after { content: "−" }
+.let-faq p { margin: 0 0 22px }
+.let-foot { background: var(--rose) }
+.let-foot .let-wrap { padding-block: 28px; justify-content: space-between }
+.let-foot .let-wrap > span { font-size: 14px }
+.let-up { display: grid; place-items: center; border: 1px solid; width: 46px; height: 46px; border-radius: 50% }
+.let-up svg { width: 24px; height: 24px; transform: rotate(-90deg) }
+
+body:has(.let-modal[open]) { overflow: hidden }
+.let-modal {
+  width: min(470px,94vw); max-width: none; max-height: 90vh; max-height: 92dvh; border: 0;
+  background: var(--paper); color: var(--leaf); padding: 32px; border-radius: 20px; overscroll-behavior: contain;
+}
+.let-modal::backdrop { background: #15241d99 }
+.let-modal h2 { font-size: 39px; line-height: 1.12; padding-right: 38px; margin-bottom: 24px }
+.let-modal .let-close { position: absolute; top: 22px; right: 20px; width: 44px; height: 44px }
+.let-close::after { bottom: 0; transform: rotate(45deg); background-color: #203f2d0c }
+.let-preview img { width: 100%; height: clamp(115px,27vh,240px); object-fit: cover; border-radius: 8px }
+.let-preview img[src="tulip.webp"] { object-position: 50% 65% }
+.let-preview p, .let-panel p { margin: 8px 0 18px }
+.let-panel fieldset { border: 0; margin: 0 0 22px; padding: 0; min-width: 0 }
+.let-panel legend { font-weight: 600; padding: 0; margin-bottom: 8px }
+.let-sizes { display: flex; gap: 8px }
+.let-sizes label, .let-shipping label { display: flex; align-items: center; gap: 8px; padding: 11px 10px; cursor: pointer }
+.let-sizes label { flex: 1; flex-direction: column; justify-content: center; gap: 2px; position: relative; border: 1px solid var(--line); border-radius: 9px }
+.let-sizes input { position: absolute; opacity: 0; pointer-events: none }
+.let-sizes label:has(input:checked) { background: var(--rose); border-color: var(--leaf) }
+.let-sizes label:focus-within { outline: 2px solid var(--leaf); outline-offset: 1px }
+.let-shipping label { padding-inline: 0 }
+.let-shipping input { width: 18px; height: 18px; accent-color: var(--leaf); margin: 0 }
+.let-shipping span { margin-left: auto }
+.let-modal .let-primary { width: 100%; font-size: 16px; padding-inline: 12px; gap: 8px }
+.let-panel .let-link { text-decoration: underline; text-underline-offset: 4px; width: 100%; padding: 16px 0 5px }
+.let-panel .let-note { margin: 16px 0 0; font-size: 14px; text-align: center }
+.let-row { display: flex; align-items: center; flex-wrap: wrap; gap: 14px; border-bottom: 1px solid var(--line); padding-block: 12px }
+.let-row:first-child { padding-top: 0 }
+.let-row img { width: 66px; height: 78px; object-fit: cover; border-radius: 5px }
+.let-row strong { margin-left: auto; white-space: nowrap; font-weight: 550 }
+.let-quantity { display: flex; gap: 6px; align-items: center; margin-top: 6px }
+.let-quantity button { border: 1px solid var(--line); border-radius: 50%; width: 36px; height: 36px; font-size: 20px }
+.let-quantity span { min-width: 1.5em; text-align: center }
+.let-panel .let-shipping { margin: 23px 0 8px; border-bottom: 1px solid var(--line); padding-bottom: 10px }
+.let-panel .let-total { font-size: 21px; font-weight: 550; margin: 20px 0; display: flex; justify-content: space-between }
+.let-panel .let-result { margin-top: 15px; display: flex; justify-content: space-between }
+
+@media (hover:hover) {
+  .let-nav a:hover, .let-faq summary:hover { text-decoration: underline; text-underline-offset: .25em }
+  .let-head .let-basket:hover, .let-quantity button:hover, .let-filters button:hover, .let-up:hover, .let-close:hover::after { background-color: var(--rose); border-color: var(--leaf) }
+  .let-up:hover, .let-card:hover::after { background-color: #fff09a }
+  .let-main .let-primary:hover, .let-modal .let-primary:hover { background: #385d43 }
+}
+@media (max-width: 980px) {
+  body { --edge: 4.5vw }
+  .let-head { gap: 2vw; font-size: 15px }
+  .let-nav { gap: 2.7vw }
+  .let-head .let-basket { padding: 9px 13px }
+  .let-stamp { min-width: 106px }
+  .let-main .let-primary { padding: 15px 25px }
+  .let-grid { grid-template-columns: repeat(2,1fr); gap: 28px 3.5vw }
+  .let-story { gap: 4.5vw }
+  .let-story > img { aspect-ratio: .74 }
+  .let-filters button { padding: 10px 18px }
+}
+@media (max-width: 780px) {
+  .let-cart-word { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+  .let-head .let-basket { border: 0; gap: 5px; padding: 10px 4px }
+  .let-story { grid-template-columns: 1fr }
+  .let-story > img { aspect-ratio: 1.55; border-radius: 3px }
+  .let-intro p { font-size: 15px }
+  .let-stamp { width: 98px; min-width: 0 }
+  .let-heading { gap: 18px }
+}
+@media (max-width: 660px) {
+  body { --edge: 5vw }
+  .let-head { gap: 14px; min-height: 68px; position: relative }
+  .let-head .let-logo, .let-foot .let-logo { font-size: 38px; margin-right: auto }
+  .let-nav { display: none }
+  .let-nav.is-open {
+    display: flex; flex-direction: column; align-items: flex-start; gap: 0; position: absolute;
+    top: 100%; z-index: 3; left: calc(-1 * var(--edge)); right: calc(-1 * var(--edge));
+    background: var(--paper); padding: 8px var(--edge) 18px; box-shadow: 0 12px 12px #203f2d14;
+  }
+  .let-nav a { display: block; width: 100%; border-top: 1px solid var(--line) }
+  .let-place { gap: 3px; font-size: 14px }
+  .let-place svg { width: 16px }
+  .let-head .let-toggle { display: grid; width: 42px; height: 44px; place-content: center; gap: 6px; margin-right: -8px }
+  .let-toggle span { display:block; height: 2px; width: 26px; background: currentColor }
+  .let-toggle[aria-expanded=true] span:first-child { transform: translateY(4px) rotate(45deg) }
+  .let-toggle[aria-expanded=true] span:last-child { transform: translateY(-4px) rotate(-45deg) }
+  .let-hero { grid-template-columns: 100% }
+  .let-intro { padding: 34px var(--edge) 38px; align-items: center; text-align: center }
+  .let-main h1 { font-size: min(18.9vw,90px) }
+  .let-intro p { margin: 20px 0; font-size: clamp(14px,4.3vw,18px) }
+  .let-cover { height: min(79vw,380px) }
+  .let-cover::after {
+    inset: -1px 0 auto; width: auto; height: 5.3vw;
+    background: radial-gradient(ellipse 50% 96% at 50% 0%, var(--rose) 98%, transparent 100%) 0 0/12.5% 100%;
+  }
+  .let-stamp { left: auto; right: 4vw; bottom: 5vw; transform: rotate(12deg); width: min(28vw,130px) }
+  .let-section { padding-top: 44px }
+  .let-heading { margin-bottom: 22px; flex-direction: column; align-items: flex-start }
+  .let-main h2 { font-size: min(11.5vw,54px) }
+  .let-filters button { padding: 10px 17px; font-size: 15px }
+  .let-card img { margin-bottom: 10px }
+  .let-name { font-size: 20px }
+  .let-price { font-size: 14px }
+  .let-card::after { width: 36px; height: 36px; bottom: 6px; background-size: 14px 1.5px,1.5px 14px }
+  .let-story { gap: 28px; padding-block: 60px }
+  .let-story p { margin: 16px 0 24px }
+  .let-faq p { margin-top: 0 }
+  .let-foot .let-wrap { flex-wrap: wrap; gap: 16px }
+  .let-foot .let-wrap > span { order: 1; width: 100% }
+  .let-modal { padding: 22px; font-size: 15px }
+  .let-modal h2 { font-size: 33px; margin-bottom: 20px }
+  .let-modal .let-close { top: 16px; right: 14px }
+}
+@media (max-width: 365px) {
+  .let-head { gap: 8px }
+  .let-head .let-logo { font-size: 34px }
+  .let-place svg { display: none }
+  .let-filters button { padding-inline: 14px }
+  .let-modal { padding: 16px; font-size: 14px }
+  .let-modal .let-close { top: 11px; right: 10px }
+  .let-sizes label { padding-inline: 4px }
+  .let-row { gap: 8px }
+  .let-row img { width: 48px; height: 64px }
+  .let-quantity button { width: 34px; height: 34px }
+}

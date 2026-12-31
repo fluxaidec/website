@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101215">
+  <title>АПЕКС — подбор автомобилей в Москве и области</title>
+  <link rel="stylesheet" href="../assets/onest.css">
+  <link rel="stylesheet" href="../assets/oswald.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+<meta name="robots" content="noindex"><link rel="icon" href="../assets/mark.svg"><link rel="stylesheet" href="../assets/demo.css"><script defer src="../assets/compat.js"></script></head>
+<body>
+<div id="demo-nav" role="navigation" aria-label="Демонстрационный сайт"><a href="../index.html#work-auto"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M18 10H2m7-7-7 7 7 7"/></svg>К примерам</a><span>Демо<b> · заявки не отправляются</b></span><a href="https://t.me/m0rsec?text=%D0%9D%D0%B8%D0%BA%D0%B8%D1%82%D0%B0%2C%20%D0%B7%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%21%20%D0%9F%D0%BE%D0%BD%D1%80%D0%B0%D0%B2%D0%B8%D0%BB%D1%81%D1%8F%20%D0%BF%D1%80%D0%B8%D0%BC%D0%B5%D1%80%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0%20%D0%B4%D0%BB%D1%8F%20%D0%B0%D0%B2%D1%82%D0%BE%D0%BF%D0%BE%D0%B4%D0%B1%D0%BE%D1%80%D0%B0.%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D1%81%D0%B2%D0%BE%D0%B9%20%D1%81%D0%B0%D0%B9%D1%82." rel="noopener noreferrer" target="_blank">Хочу такой сайт <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 16 16 4M4 4h12v12"/></svg></a></div>
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="arrow" viewBox="0 0 24 24">
+    <path d="M3 12h17M12 4l8 8-8 8" stroke="currentColor" stroke-width="2" fill="none"/>
+  </symbol>
+  <symbol id="plus" viewBox="0 0 24 24">
+    <path d="M4 12h16M12 4v16" stroke="currentColor" stroke-width="2" fill="none"/>
+  </symbol>
+  <symbol id="brand" viewBox="0 0 183 32">
+    <path fill="#cbff2e" d="M0 31 25 1h10L10 31zm16 0L39 3l6 28H33l-1-8-6 8z"/>
+    <g transform="translate(57 5) skewX(-13)" fill="currentColor" fill-rule="evenodd">
+      <path d="M0 22 9 0h9l9 22h-7.5L18 18H9l-1.6 4zm10.7-9H16L13.5 6zM29 22V0h23v22h-7V6h-9v16zM56 22V0h21v5.5H63v3h12V13H63v3.5h14V22zM81 22V0h7v8h2l7-8h8.5L96 10.4 106 22h-9l-7-8.5h-2V22zM127 1v6a27 27 0 0 0-7.5-1.3q-6.5 0-6.5 5.3t6.5 5.3A25 25 0 0 0 127 15v6q-3.5 1.5-8.5 1.5-12.5 0-12.5-11.5T118.5-.5q5.5 0 8.5 1.5z"/>
+    </g>
+  </symbol>
+</svg>
+<main class="apex">
+  <section class="hero" aria-labelledby="headline">
+    <header class="mast wrap">
+      <a class="brand" href="#top" aria-label="АПЕКС, наверх"><svg aria-hidden="true"><use href="#brand"/></svg></a>
+      <button class="menu-toggle" aria-label="Меню" aria-controls="sections" aria-expanded="false"><span></span><span></span></button>
+      <nav id="sections" class="nav" aria-label="Разделы сайта">
+        <a href="#services">Услуги и цены</a>
+        <a href="#process">Как работаем</a>
+        <a href="#questions">Вопросы</a>
+      </nav>
+      <button class="brief outline" data-start>Составить заявку <svg class="icon diagonal" aria-hidden="true"><use href="#arrow"/></svg></button>
+    </header>
+    <div class="wrap intro">
+      <div class="lead">
+        <p class="eyebrow location"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>Москва и область</p>
+        <h1 id="headline">Автоподбор<br><em>под ключ</em></h1>
+      </div>
+      <div class="inspection" role="group" aria-label="Что проверяем при осмотре">
+        <picture>
+          <source media="(max-width: 700px)" srcset="hero-sm.webp">
+          <img src="hero.webp" alt="Чёрный Porsche Panamera на трассе" width="1500" height="1000" fetchpriority="high">
+        </picture>
+        <button class="spot glass" aria-label="Проверка кузова" data-inspect="0"><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></button>
+        <button class="spot wheel" aria-label="Проверка ходовой части" data-inspect="1"><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></button>
+        <button class="spot hood" aria-label="Проверка двигателя" data-inspect="2"><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></button>
+      </div>
+      <div class="action">
+        <p>Найдём автомобиль с&nbsp;пробегом, проверим его в&nbsp;сервисе и&nbsp;поможем договориться о&nbsp;цене.</p>
+        <button class="cta" data-start>Подобрать авто <svg class="icon diagonal" aria-hidden="true"><use href="#arrow"/></svg></button>
+      </div>
+      <button class="check" data-inspect="0">
+        <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 8V3h5m8 0h5v5M3 16v5h5m8 0h5v-5M2 12h20"/></svg>
+        Что проверяем
+      </button>
+    </div>
+  </section>
+  <section class="wrap block" id="services">
+    <h2>Услуги и цены</h2>
+    <div class="rates">
+      <article class="rate">
+        <img src="vw.webp" width="600" height="400" loading="lazy" alt="Синий Volkswagen Polo">
+        <div class="rate-body">
+          <h3>Разовый осмотр</h3>
+          <p>Уже нашли машину? Приедем к&nbsp;продавцу, проверим документы и&nbsp;технику. Пришлём фото и&nbsp;смету на&nbsp;ремонт.</p>
+          <button data-start="0"><span>от 6 000 ₽</span> <span class="sr">Выбрать разовый осмотр</span><svg class="icon diagonal" aria-hidden="true"><use href="#arrow"/></svg></button>
+        </div>
+      </article>
+      <article class="rate featured">
+        <img src="bmw.webp" width="600" height="400" loading="lazy" alt="Белая BMW в движении">
+        <div class="rate-body">
+          <h3>Подбор под ключ</h3>
+          <p>Возьмём на&nbsp;себя весь поиск. Отсеем сомнительные варианты, осмотрим лучшие и&nbsp;будем рядом на&nbsp;сделке.</p>
+          <button data-start="1"><span>от 45 000 ₽</span> <span class="sr">Выбрать подбор под ключ</span><svg class="icon diagonal" aria-hidden="true"><use href="#arrow"/></svg></button>
+        </div>
+      </article>
+      <article class="rate">
+        <img src="suv.webp" width="600" height="400" loading="lazy" alt="Внедорожник Ford на грунтовой дороге">
+        <div class="rate-body">
+          <h3>Эксперт на день</h3>
+          <p>На примете несколько авто? За&nbsp;восемь часов объедем с&nbsp;вами продавцов, сравним машины и&nbsp;обсудим торг.</p>
+          <button data-start="2"><span>от 18 000 ₽</span> <span class="sr">Выбрать эксперта на день</span><svg class="icon diagonal" aria-hidden="true"><use href="#arrow"/></svg></button>
+        </div>
+      </article>
+    </div>
+  </section>
+  <section class="process" id="process">
+    <div class="wrap block">
+      <h2>Как работаем</h2>
+      <ol class="steps">
+        <li><h3>Задача</h3><p>Обсуждаем ваши поездки, бюджет и&nbsp;расходы на&nbsp;содержание. Выбираем модели для поиска.</p></li>
+        <li><h3>Поиск</h3><p>Изучаем объявления и&nbsp;историю машин по&nbsp;VIN. Уточняем детали у&nbsp;продавцов и&nbsp;назначаем встречи.</p></li>
+        <li><h3>Проверка</h3><p>Осматриваем авто, проводим тест-драйв. Лучший вариант отправляем на&nbsp;диагностику в&nbsp;сервис.</p><button class="more" data-inspect="0">Что проверяем <svg class="icon diagonal" aria-hidden="true"><use href="#arrow"/></svg></button></li>
+        <li><h3>Покупка</h3><p>Показываем отчёт с&nbsp;расходами на&nbsp;ремонт, обсуждаем цену с&nbsp;продавцом и&nbsp;проверяем договор.</p></li>
+      </ol>
+    </div>
+  </section>
+  <section class="wrap block faq" id="questions">
+    <h2>Вопросы</h2>
+    <div>
+      <details>
+        <summary>Сколько времени занимает подбор?</summary>
+        <p>На поиск массовой модели закладываем от двух до четырёх недель. Редкая комплектация или строгие требования к пробегу могут увеличить срок. Ориентир согласуем до начала поиска.</p>
+      </details>
+      <details>
+        <summary>От чего зависит цена услуги?</summary>
+        <p>Учитываем класс машины, сложность диагностики и расстояние до продавца. Стоимость работы фиксируем в договоре. Подъёмник, отчёты по VIN и выезд за МКАД согласуем отдельно.</p>
+      </details>
+      <details>
+        <summary>Нужно ли ездить на каждый осмотр?</summary>
+        <p>Можно подключиться только к финальному осмотру. По каждому выезду пришлём фото, видео, список замечаний и нашу оценку состояния машины.</p>
+      </details>
+      <details>
+        <summary>Что если подходящей машины нет?</summary>
+        <p>Покажем, какие варианты встречаются в вашем бюджете, и предложим похожие модели. Меняем критерии поиска только с вашего согласия.</p>
+      </details>
+    </div>
+  </section>
+  <section class="contact">
+    <div class="wrap">
+      <h2>Начнём подбор?</h2>
+      <button class="cta" data-start>Составить заявку <svg class="icon diagonal" aria-hidden="true"><use href="#arrow"/></svg></button>
+    </div>
+  </section>
+</main>
+<footer class="apex wrap foot">
+  <a class="brand" href="#top" aria-label="АПЕКС, наверх"><svg aria-hidden="true"><use href="#brand"/></svg></a>
+  <p>Демонстрационный сайт. Заявки не отправляются.</p>
+  <a class="up" href="#top" aria-label="Наверх"><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+</footer>
+<dialog class="apex popup" id="inspect" aria-labelledby="part">
+  <button class="close" aria-label="Закрыть"><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></button>
+  <div aria-live="polite">
+    <p class="eyebrow">Осмотр автомобиля <span id="part-number"></span></p>
+    <h2 id="part"></h2>
+    <p id="description"></p>
+  </div>
+  <div class="pager">
+    <button class="outline" aria-label="Предыдущий раздел" data-dir="-1"><svg class="icon reverse" aria-hidden="true"><use href="#arrow"/></svg></button>
+    <button class="outline" data-dir="1">Дальше <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+  </div>
+</dialog>
+<dialog class="apex popup" id="request" aria-labelledby="request-title">
+  <button class="close" aria-label="Закрыть"><svg class="icon" aria-hidden="true"><use href="#plus"/></svg></button>
+  <p class="eyebrow" id="status"></p>
+  <h2 tabindex="-1" id="request-title"></h2>
+  <form method="dialog" id="options">
+    <div class="stage">
+      <fieldset id="service-list">
+        <legend class="sr">Выберите услугу</legend>
+      </fieldset>
+    </div>
+    <div class="stage" hidden>
+      <fieldset>
+        <legend>Тип кузова</legend>
+        <label><input type="radio" name="body" value="Седан">Седан</label>
+        <label><input type="radio" name="body" value="Хэтчбек">Хэтчбек</label>
+        <label><input type="radio" name="body" value="Кроссовер">Кроссовер</label>
+        <label><input type="radio" name="body" value="Внедорожник">Внедорожник</label>
+        <label><input type="radio" name="body" value="Другой">Другой</label>
+        <label><input type="radio" name="body" value="Любой" checked>Любой</label>
+      </fieldset>
+      <fieldset>
+        <legend>Бюджет на автомобиль</legend>
+        <label><input type="radio" name="budget" value="До 1 млн ₽">До 1 млн ₽</label>
+        <label><input type="radio" name="budget" value="1–2 млн ₽">1–2 млн ₽</label>
+        <label><input type="radio" name="budget" value="2–4 млн ₽">2–4 млн ₽</label>
+        <label><input type="radio" name="budget" value="Более 4 млн ₽">Более 4 млн ₽</label>
+        <label><input type="radio" name="budget" value="Обсудить" checked>Обсудить</label>
+      </fieldset>
+    </div>
+    <div class="stage" hidden>
+      <dl class="summary">
+        <div><dt>Услуга</dt><dd></dd></div>
+        <div><dt>Тип кузова</dt><dd></dd></div>
+        <div><dt>Бюджет на авто</dt><dd></dd></div>
+        <div><dt>Цена услуги</dt><dd></dd></div>
+      </dl>
+    </div>
+    <p class="notice">Демо. Заявка остаётся на экране и никуда не отправляется.</p>
+    <div class="pager">
+      <button type="button" class="outline" id="previous"><svg class="icon reverse" aria-hidden="true"><use href="#arrow"/></svg>Назад</button>
+      <button class="cta" type="submit" id="next"></button>
+    </div>
+  </form>
+</dialog>
+</body>
+</html>
